@@ -174,7 +174,7 @@ Having built something techy that actually saves time makes us very happy. But m
 Core team: Jeroen Overschie, Victor de Oliveira, Jordi Smit, Sinan Çalışır, thanking our Finance team Susanne van Santen, Koen van Laarhoven, Donna van Ek-Grob, Mark Jansen for the great collaboration and thankful for contributions made by Nelli Gofman, Roel Bertens, Jacopo Pierotti, Roy van Santen, Bing Tan, Julian de Ruiter, Yannick Bosch.
 ### TEDXKE 2025
 URL: https://jeroenoverschie.nl/tedxke-2025/
-Last updated: 2026-10-30T15:42:32.000Z
+Last updated: 2026-11-26T19:06:54.000Z
 Jeroen Overschie presenting 'Living in Kenya: the things I will never forget' at TEDXKE 2025.
 
 ![](https://jeroenoverschie.nl/content/images/2026/06/IMG_4046.jpeg)
@@ -1000,6 +1000,28 @@ Let’s sum things up. To conclude, GenAI for data extraction is:
 - Very well suited for *partial automation*: which can bring business value without needing extra investment for full automation.
 
 Good luck with your own GenAI data extraction usecases 🍀♡.
+### Webinar: AI or ROI
+URL: https://jeroenoverschie.nl/webinar-ai-or-roi/
+Last updated: 2026-12-17T10:38:31.000Z
+A webinar on GenAI and how to get it to deliver actual business value, together with Daniel van Dijk and Rens Dimmendaal.
+### World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform
+URL: https://jeroenoverschie.nl/world-ai-summit/
+Last updated: 2026-12-18T12:23:52.000Z
+Talk at the World AI Summit at Google Cloud's booth, talking about RAG on GCP. 
+
+![](https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide5.png.webp)
+
+![](https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide6.png)
+
+RAG document retrieval- and answer generation on GCP using Vertex AI Search and Gemini.
+
+After the talk I also got to share a client story in a live-podcast style with my colleague [Walter van der Scheer](https://nl.linkedin.com/in/waltervanderscheer). Great fun!
+
+![](https://jeroenoverschie.nl/content/images/2026/06/Image-2.jpg)
+
+Podcast-style live interview on scalable GenAI and RAG pipelines at Dutch corporates together with Walter van der Scheer.
+
+... for more info and (part of) the material used, see the [RAG on GCP blogpost](https://jeroenoverschie.nl/rag-on-gcp-production-ready-genai-on-google-cloud-platform/).
 ### The Levels of RAG
 URL: https://jeroenoverschie.nl/the-levels-of-rag/
 Last updated: 2026-11-03T16:57:49.000Z
@@ -1295,6 +1317,32 @@ __The Levels of RAG, summarised.__
 RAG is a very powerful technique which can open up many new possibilities at companies. The Levels of RAG help you reason about the complexity of your RAG and allow you to understand what is difficult to do with RAG and what is easier. So: what is *your* level? 🫵
 
 We wish you all the best with building your own RAG 👏🏻.
+### Data Expo — How a Dutch Insurance company enhanced its claim handling using GenAI
+URL: https://jeroenoverschie.nl/data-expo-2024/
+Last updated: 2026-12-18T12:21:34.000Z
+Talk on how insurance claim handling processes were transformed using Generative AI. The claim handling process was made more efficient and automated, saving FTE in return. OpenAI models were used for agentic behavior and vector search was foundational to support for better search quality across data corpuses. Presented together with [Sander van Donkelaar](https://nl.linkedin.com/in/sander-van-donkelaar-a7452416b) and the client company.
+
+![](https://jeroenoverschie.nl/content/images/2026/12/IMG_6389.jpeg)
+
+![](https://jeroenoverschie.nl/content/images/2026/12/IMG_6391.jpeg)
+
+Data Expo 2024 was great!
+
+For more info see the official [Customer Story on Xebia.com](https://xebia.com/customer-stories/insurance-company-transforms-claims-handling-with-ai/).
+### Eindhoven Data Community Meetup 17
+URL: https://jeroenoverschie.nl/eindhoven-data-community-meetup-august-2024/
+Last updated: 2026-12-18T12:05:59.000Z
+Talk at the [Eindhoven Data Community](https://www.meetup.com/nl-NL/eindhoven-data-community/) meetup with [Jetze Schuurmans](https://nl.linkedin.com/in/jetzeschuurmans) about company readiness for adopting MLOps practices.
+
+![](https://jeroenoverschie.nl/content/images/2026/12/image.png)
+
+MLOps builds on DevOps principles. Image from the [blogpost](https://jeroenoverschie.nl/are-you-ready-for-mlops-on-xebia-com/).
+
+For more info see [the blogpost](https://jeroenoverschie.nl/are-you-ready-for-mlops-on-xebia-com/). This meetup talk built on the ideas of a [PyData London talk](https://jeroenoverschie.nl/pydata-london-2024/).
+
+![](https://jeroenoverschie.nl/content/images/2026/12/IMG_6293.jpeg)
+
+Eindhoven Data Community meetup edition #17.
 ### PyData Eindhoven 2024
 URL: https://jeroenoverschie.nl/pydata-eindhoven-2024/
 Last updated: 2026-10-30T15:42:31.000Z

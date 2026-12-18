@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
+    <title>World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform</title>
+
+    <link rel="stylesheet" href="/assets/built/screen.css?v=Qa2ty_tWuygp13v_">
+
+
+    <meta name="description" content="Amsterdam, Taets Art and Event Park — How do you build scalable and production-ready RAG pipelines on Google Cloud? This talk walks you through going from documents to generating sensible answers from the retrieved documents - and mapping that to the Google Cloud ecosystem.">
+    <link rel="icon" href="https://jeroenoverschie.nl/content/images/size/w256h256/format/png/2022/10/cartoon-head-jeroen-1-2.svg" type="image/png">
+    <link rel="canonical" href="https://jeroenoverschie.nl/world-ai-summit/">
+    <link rel="alternate" type="text/markdown" href="https://jeroenoverschie.nl/world-ai-summit.md">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Jeroen Overschie">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform">
+    <meta property="og:description" content="Amsterdam, Taets Art and Event Park — How do you build scalable and production-ready RAG pipelines on Google Cloud? This talk walks you through going from documents to generating sensible answers from the retrieved documents - and mapping that to the Google Cloud ecosystem.">
+    <meta property="og:url" content="https://jeroenoverschie.nl/world-ai-summit/">
+    <meta property="og:image" content="https://jeroenoverschie.nl/content/images/size/w1200/2026/06/Image.jpg">
+    <meta property="article:published_time" content="2024-10-09T22:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-18T12:23:52.000Z">
+    <meta property="article:tag" content="Talks">
+    <meta property="article:tag" content="AI &amp; ML">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform">
+    <meta name="twitter:description" content="Amsterdam, Taets Art and Event Park — How do you build scalable and production-ready RAG pipelines on Google Cloud? This talk walks you through going from documents to generating sensible answers from the retrieved documents - and mapping that to the Google Cloud ecosystem.">
+    <meta name="twitter:url" content="https://jeroenoverschie.nl/world-ai-summit/">
+    <meta name="twitter:image" content="https://jeroenoverschie.nl/content/images/size/w1200/2026/06/Image.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Jeroen Overschie">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Talks, AI &amp; ML">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Jeroen Overschie",
+        "url": "https://jeroenoverschie.nl/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://jeroenoverschie.nl/content/images/size/w256h256/format/png/2022/10/cartoon-head-jeroen-1-2.svg",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Jeroen Overschie",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://jeroenoverschie.nl/content/images/2026/11/b37b136916ade32aada1f345482aafa4.jpeg",
+            "width": 250,
+            "height": 250
+        },
+        "url": "https://jeroenoverschie.nl/author/jeroen/",
+        "sameAs": [
+            "https://jeroenoverschie.nl/",
+            "https://www.linkedin.com/in/jeroenoverschie"
+        ]
+    },
+    "headline": "World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform",
+    "url": "https://jeroenoverschie.nl/world-ai-summit/",
+    "datePublished": "2024-10-09T22:00:00.000Z",
+    "dateModified": "2026-12-18T12:23:52.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://jeroenoverschie.nl/content/images/size/w1200/2026/06/Image.jpg",
+        "width": 1200,
+        "height": 900
+    },
+    "keywords": "Talks, AI & ML",
+    "description": "Amsterdam, Taets Art and Event Park — How do you build scalable and production-ready RAG pipelines on Google Cloud? This talk walks you through going from documents to generating sensible answers from the retrieved documents - and mapping that to the Google Cloud ecosystem.",
+    "mainEntityOfPage": "https://jeroenoverschie.nl/world-ai-summit/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.78">
+    <link rel="alternate" type="application/rss+xml" title="Jeroen Overschie" href="https://jeroenoverschie.nl/rss/">
+    
+    
+    <link href="https://jeroenoverschie.nl/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=BAXJJaTsC1S59YuM"></script><style>:root {--ghost-accent-color:#FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=mq9L8hqXw3KXl6IA">
+
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="post-template tag-talks tag-ai-and-ml is-head-left-logo">
+<div class="site">
+
+    <header id="gh-head" class="gh-head gh-outer">
+        <div class="gh-head-inner">
+            <div class="gh-head-brand">
+                <div class="gh-head-brand-wrapper">
+                    <a class="gh-head-logo" href="https://jeroenoverschie.nl">
+                            Jeroen Overschie
+                    </a>
+                </div>
+                <button class="gh-burger" aria-label="Toggle menu"></button>
+            </div>
+
+            <nav class="gh-head-menu" aria-label="Primary">
+                <ul class="nav">
+    <li class="nav-home"><a href="https://jeroenoverschie.nl/">Home</a></li>
+    <li class="nav-ai-ml"><a href="https://jeroenoverschie.nl/tag/ai-and-ml/">AI &amp; ML</a></li>
+    <li class="nav-mlops-llmops"><a href="https://jeroenoverschie.nl/tag/ops/">MLOps &amp; LLMOps</a></li>
+    <li class="nav-talks"><a href="https://jeroenoverschie.nl/tag/talks/">Talks</a></li>
+    <li class="nav-freelance"><a href="https://jeroenoverschie.nl/freelance-ai-engineer-in-amsterdam-jeroen-overschie/">Freelance</a></li>
+    <li class="nav-about"><a href="https://jeroenoverschie.nl/about/">About</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+            </div>
+        </div>
+    </header>
+
+
+    <div class="site-content">
+        
+<main class="site-main">
+
+        <article class="single post tag-talks tag-ai-and-ml">
+
+        <header class="single-header gh-canvas">
+            <div class="single-meta">
+                <span class="single-meta-item single-meta-date">
+                    <time datetime="2024-10-10">
+                        10 Oct 2024
+                    </time>
+                </span>
+                <span class="single-meta-item single-meta-length">
+                    1 min read
+                </span>
+                    <span class="single-meta-item single-meta-tag">
+                        <a class="post-tag post-tag-talks" href="/tag/talks/">Talks</a>
+                    </span>
+            </div>
+
+            <h1 class="single-title">
+                World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform
+                
+            </h1>
+
+                <div class="single-excerpt">
+                    Amsterdam, Taets Art and Event Park — How do you build scalable and production-ready RAG pipelines on Google Cloud? This talk walks you through going from documents to generating sensible answers from the retrieved documents - and mapping that to the Google Cloud ecosystem.
+                </div>
+
+
+                <figure class="single-media kg-width-narrow">
+                    <picture><source type="image/avif" srcset="/content/images/size/w400/2026/06/Image.avif 400w, /content/images/size/w750/2026/06/Image.avif 750w, /content/images/size/w960/2026/06/Image.avif 960w, /content/images/size/w1140/2026/06/Image.avif 1140w" sizes="(min-width: 1023px) 920px, calc(90vw)"><source type="image/webp" srcset="/content/images/size/w400/2026/06/Image.webp 400w, /content/images/size/w750/2026/06/Image.webp 750w, /content/images/size/w960/2026/06/Image.webp 960w, /content/images/size/w1140/2026/06/Image.webp 1140w" sizes="(min-width: 1023px) 920px, calc(90vw)"><img height="720" width="960" class="gh-feature-image" srcset="/content/images/size/w400/2026/06/Image.jpg 400w,
+/content/images/size/w750/2026/06/Image.jpg 750w,
+/content/images/size/w960/2026/06/Image.jpg 960w,
+/content/images/size/w1140/2026/06/Image.jpg 1140w" sizes="(min-width: 1023px) 920px, calc(90vw)" src="/content/images/size/w960/2026/06/Image.jpg" alt="World AI Summit — RAG on GCP: production-ready GenAI on Google Cloud Platform" fetchpriority="high"></picture>
+                </figure>
+        </header>
+
+
+    <div class="single-content gh-content gh-canvas">
+        <p>Talk at the World AI Summit at Google Cloud's booth, talking about RAG on GCP. </p><figure class="kg-card kg-gallery-card kg-width-wide kg-card-hascaption"><div class="kg-gallery-container"><div class="kg-gallery-row"><div class="kg-gallery-image"><img src="https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide5.png.webp" width="1920" height="935" loading="lazy" alt="" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/12/rag-on-gcp-Slide5.png.webp 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/12/rag-on-gcp-Slide5.png.webp 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/12/rag-on-gcp-Slide5.png.webp 1600w, https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide5.png.webp 1920w" sizes="(min-width: 720px) 356px, 50vw"></div><div class="kg-gallery-image"><picture><source type="image/avif" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/12/rag-on-gcp-Slide6.avif 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/12/rag-on-gcp-Slide6.avif 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/12/rag-on-gcp-Slide6.avif 1600w, https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide6.avif 1920w" sizes="(min-width: 720px) 356px, 50vw"><source type="image/webp" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/12/rag-on-gcp-Slide6.webp 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/12/rag-on-gcp-Slide6.webp 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/12/rag-on-gcp-Slide6.webp 1600w, https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide6.webp 1920w" sizes="(min-width: 720px) 356px, 50vw"><img src="https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide6.png" width="1920" height="1047" loading="lazy" alt="" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/12/rag-on-gcp-Slide6.png 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/12/rag-on-gcp-Slide6.png 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/12/rag-on-gcp-Slide6.png 1600w, https://jeroenoverschie.nl/content/images/2026/12/rag-on-gcp-Slide6.png 1920w" sizes="(min-width: 720px) 356px, 50vw"></picture></div></div></div><figcaption><p><span style="white-space: pre-wrap;">RAG document retrieval- and answer generation on GCP using Vertex AI Search and Gemini.</span></p></figcaption></figure><p>After the talk I also got to share a client story in a live-podcast style with my colleague <a href="https://nl.linkedin.com/in/waltervanderscheer">Walter van der Scheer</a>. Great fun!</p><figure class="kg-card kg-image-card kg-card-hascaption"><picture><source type="image/avif" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/06/Image-2.avif 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/06/Image-2.avif 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/06/Image-2.avif 1600w, https://jeroenoverschie.nl/content/images/2026/06/Image-2.avif 2048w" sizes="(min-width: 720px) 720px"><source type="image/webp" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/06/Image-2.webp 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/06/Image-2.webp 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/06/Image-2.webp 1600w, https://jeroenoverschie.nl/content/images/2026/06/Image-2.webp 2048w" sizes="(min-width: 720px) 720px"><img src="https://jeroenoverschie.nl/content/images/2026/06/Image-2.jpg" class="kg-image" alt="" loading="lazy" width="2000" height="1500" srcset="https://jeroenoverschie.nl/content/images/size/w600/2026/06/Image-2.jpg 600w, https://jeroenoverschie.nl/content/images/size/w1000/2026/06/Image-2.jpg 1000w, https://jeroenoverschie.nl/content/images/size/w1600/2026/06/Image-2.jpg 1600w, https://jeroenoverschie.nl/content/images/2026/06/Image-2.jpg 2048w" sizes="(min-width: 720px) 720px"></picture><figcaption><span style="white-space: pre-wrap;">Podcast-style live interview on scalable GenAI and RAG pipelines at Dutch corporates together with Walter van der Scheer.</span></figcaption></figure><p>... for more info and (part of) the material used, see the <a href="https://jeroenoverschie.nl/rag-on-gcp-production-ready-genai-on-google-cloud-platform/">RAG on GCP blogpost</a>.</p>
+    </div>
+
+    <div class="gh-canvas">
+    <footer class="single-footer">
+
+        <div class="single-footer-left">
+            <div class="navigation navigation-previous">
+                <a class="navigation-link" href="/the-levels-of-rag/" aria-label="Previous post">
+                    <span class="navigation-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M26.667 14.667v2.667h-16L18 24.667l-1.893 1.893L5.547 16l10.56-10.56L18 7.333l-7.333 7.333h16z"></path>
+</svg></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="single-footer-middle">
+            <div class="single-footer-top">
+                <h2 class="single-footer-title">Published by:</h2>
+                <div class="author-list">
+                        <div class="author-image-placeholder u-placeholder square">
+                            <a href="/author/jeroen/" title="Jeroen Overschie">
+                                    <picture><source type="image/avif" srcset="/content/images/size/w150/2026/11/b37b136916ade32aada1f345482aafa4.avif"><source type="image/webp" srcset="/content/images/size/w150/2026/11/b37b136916ade32aada1f345482aafa4.webp"><img class="author-image u-object-fit" src="/content/images/size/w150/2026/11/b37b136916ade32aada1f345482aafa4.jpeg" width="150" height="150" alt="Jeroen Overschie" loading="lazy"></picture>
+                            </a>
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="single-footer-right">
+            <div class="navigation navigation-next">
+                <a class="navigation-link" href="/webinar-ai-or-roi/" aria-label="Next post">
+                    <span class="navigation-icon"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M5.333 14.667v2.667h16L14 24.667l1.893 1.893L26.453 16 15.893 5.44 14 7.333l7.333 7.333h-16z"></path>
+</svg></span>
+                </a>
+            </div>
+        </div>
+
+    </footer>
+    </div>
+
+</article>
+                <section class="related-wrapper gh-canvas">
+        <h2 class="related-title">You might also like...</h2>
+        <div class="post-feed related-feed">
+                <article class="feed post featured" data-month="July 2026">
+
+    <div class="feed-calendar">
+        <div class="feed-calendar-day">
+            24
+        </div>
+        <div class="feed-calendar-month">
+            Jul
+        </div>
+    </div>
+
+        <div class="feed-image u-placeholder rectangle">
+                <picture><source type="image/avif" srcset="/content/images/size/w400/2026/07/Screenshot-2026-07-26-at-09.40.52.avif 400w, /content/images/size/w750/2026/07/Screenshot-2026-07-26-at-09.40.52.avif 750w, /content/images/size/w960/2026/07/Screenshot-2026-07-26-at-09.40.52.avif 960w, /content/images/size/w1140/2026/07/Screenshot-2026-07-26-at-09.40.52.avif 1140w" sizes="(min-width: 576px) 160px, 90vw"><source type="image/webp" srcset="/content/images/size/w400/2026/07/Screenshot-2026-07-26-at-09.40.52.webp 400w, /content/images/size/w750/2026/07/Screenshot-2026-07-26-at-09.40.52.webp 750w, /content/images/size/w960/2026/07/Screenshot-2026-07-26-at-09.40.52.webp 960w, /content/images/size/w1140/2026/07/Screenshot-2026-07-26-at-09.40.52.webp 1140w" sizes="(min-width: 576px) 160px, 90vw"><img height="750" width="750"
+                    class="u-object-fit"
+                    srcset="/content/images/size/w400/2026/07/Screenshot-2026-07-26-at-09.40.52.png 400w,
+/content/images/size/w750/2026/07/Screenshot-2026-07-26-at-09.40.52.png 750w,
+/content/images/size/w960/2026/07/Screenshot-2026-07-26-at-09.40.52.png 960w,
+/content/images/size/w1140/2026/07/Screenshot-2026-07-26-at-09.40.52.png 1140w"
+                    sizes="(min-width: 576px) 160px, 90vw"
+                    src="/content/images/size/w750/2026/07/Screenshot-2026-07-26-at-09.40.52.png"
+                    alt="Our internal AI agent for expenses: Bonbonnetje 🍬"
+                            loading="lazy"
+                ></picture>
+        </div>
+
+    <div class="feed-wrapper">
+        <h2 class="feed-title">Our internal AI agent for expenses: Bonbonnetje 🍬</h2>
+            <div class="feed-excerpt">Bonbonnetje is an AI Agent running in production on Agent Platform helping Xebians submit expense claims. Bonbonnetje is in active use by multiple internal departments and successfully completes hundreds of submissions monthly, helping save both employees and back-office valuable time.</div>
+        <div class="feed-right">
+            <time class="feed-date" datetime="2026-07-24">
+                24 Jul 2026
+            </time>
+                <div class="feed-length">
+                    5 min read
+                </div>
+            
+            <div class="feed-icon">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M11.453 22.107L17.56 16l-6.107-6.12L13.333 8l8 8-8 8-1.88-1.893z"></path>
+</svg>            </div>
+        </div>
+    </div>
+
+        <a class="u-permalink" href="/our-internal-ai-agent-for-expenses-bonbonnetje/" aria-label="Our internal AI agent for expenses: Bonbonnetje 🍬"></a>
+
+</article>                <article class="feed post" data-month="November 2025">
+
+    <div class="feed-calendar">
+        <div class="feed-calendar-day">
+            25
+        </div>
+        <div class="feed-calendar-month">
+            Nov
+        </div>
+    </div>
+
+        <div class="feed-image u-placeholder rectangle">
+                <picture><source type="image/avif" srcset="/content/images/size/w400/2026/07/TED-XKE-2025-209-2.avif 400w, /content/images/size/w750/2026/07/TED-XKE-2025-209-2.avif 750w, /content/images/size/w960/2026/07/TED-XKE-2025-209-2.avif 960w, /content/images/size/w1140/2026/07/TED-XKE-2025-209-2.avif 1140w" sizes="(min-width: 576px) 160px, 90vw"><source type="image/webp" srcset="/content/images/size/w400/2026/07/TED-XKE-2025-209-2.webp 400w, /content/images/size/w750/2026/07/TED-XKE-2025-209-2.webp 750w, /content/images/size/w960/2026/07/TED-XKE-2025-209-2.webp 960w, /content/images/size/w1140/2026/07/TED-XKE-2025-209-2.webp 1140w" sizes="(min-width: 576px) 160px, 90vw"><img height="500" width="750"
+                    class="u-object-fit"
+                    srcset="/content/images/size/w400/2026/07/TED-XKE-2025-209-2.jpg 400w,
+/content/images/size/w750/2026/07/TED-XKE-2025-209-2.jpg 750w,
+/content/images/size/w960/2026/07/TED-XKE-2025-209-2.jpg 960w,
+/content/images/size/w1140/2026/07/TED-XKE-2025-209-2.jpg 1140w"
+                    sizes="(min-width: 576px) 160px, 90vw"
+                    src="/content/images/size/w750/2026/07/TED-XKE-2025-209-2.jpg"
+                    alt="TEDXKE 2025"
+                        loading="lazy"
+                ></picture>
+        </div>
+
+    <div class="feed-wrapper">
+        <h2 class="feed-title">TEDXKE 2025</h2>
+            <div class="feed-excerpt">Amersfoort, The Netherlands — 
+TED-style Xebia knowledge sharing session (XKE) in the Flint theatre in Amersfoort, sharing experiences on a three month working engagement at a health-tech company in Kenya.</div>
+        <div class="feed-right">
+            <time class="feed-date" datetime="2025-11-25">
+                25 Nov 2025
+            </time>
+                <div class="feed-length">
+                    1 min read
+                </div>
+            
+            <div class="feed-icon">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M11.453 22.107L17.56 16l-6.107-6.12L13.333 8l8 8-8 8-1.88-1.893z"></path>
+</svg>            </div>
+        </div>
+    </div>
+
+        <a class="u-permalink" href="/tedxke-2025/" aria-label="TEDXKE 2025"></a>
+
+</article>                <article class="feed post featured" data-month="October 2025">
+
+    <div class="feed-calendar">
+        <div class="feed-calendar-day">
+            03
+        </div>
+        <div class="feed-calendar-month">
+            Oct
+        </div>
+    </div>
+
+        <div class="feed-image u-placeholder rectangle">
+                <picture><source type="image/avif" srcset="/content/images/size/w400/2026/09/fine-tuning-llms-yourself-cover.avif 400w, /content/images/size/w750/2026/09/fine-tuning-llms-yourself-cover.avif 750w, /content/images/size/w960/2026/09/fine-tuning-llms-yourself-cover.avif 960w, /content/images/size/w1140/2026/09/fine-tuning-llms-yourself-cover.avif 1140w" sizes="(min-width: 576px) 160px, 90vw"><source type="image/webp" srcset="/content/images/size/w400/2026/09/fine-tuning-llms-yourself-cover.webp 400w, /content/images/size/w750/2026/09/fine-tuning-llms-yourself-cover.webp 750w, /content/images/size/w960/2026/09/fine-tuning-llms-yourself-cover.webp 960w, /content/images/size/w1140/2026/09/fine-tuning-llms-yourself-cover.webp 1140w" sizes="(min-width: 576px) 160px, 90vw"><img height="500" width="750"
+                    class="u-object-fit"
+                    srcset="/content/images/size/w400/2026/09/fine-tuning-llms-yourself-cover.jpg 400w,
+/content/images/size/w750/2026/09/fine-tuning-llms-yourself-cover.jpg 750w,
+/content/images/size/w960/2026/09/fine-tuning-llms-yourself-cover.jpg 960w,
+/content/images/size/w1140/2026/09/fine-tuning-llms-yourself-cover.jpg 1140w"
+                    sizes="(min-width: 576px) 160px, 90vw"
+                    src="/content/images/size/w750/2026/09/fine-tuning-llms-yourself-cover.jpg"
+                    alt="Fine-tuning LLMs yourself"
+                        loading="lazy"
+                ></picture>
+        </div>
+
+    <div class="feed-wrapper">
+        <h2 class="feed-title">Fine-tuning LLMs yourself</h2>
+            <div class="feed-excerpt">Fine-tuning can be a powerful way to specialised Large Language Models (LLMs). With open source models readily available, it is now also possible to fine-tune yourself. Read along to find out how.</div>
+        <div class="feed-right">
+            <time class="feed-date" datetime="2025-10-03">
+                03 Oct 2025
+            </time>
+                <div class="feed-length">
+                    7 min read
+                </div>
+            
+            <div class="feed-icon">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M11.453 22.107L17.56 16l-6.107-6.12L13.333 8l8 8-8 8-1.88-1.893z"></path>
+</svg>            </div>
+        </div>
+    </div>
+
+        <a class="u-permalink" href="/fine-tuning-llms-yourself/" aria-label="Fine-tuning LLMs yourself"></a>
+
+</article>                <article class="feed post featured" data-month="April 2025">
+
+    <div class="feed-calendar">
+        <div class="feed-calendar-day">
+            09
+        </div>
+        <div class="feed-calendar-month">
+            Apr
+        </div>
+    </div>
+
+        <div class="feed-image u-placeholder rectangle">
+                <picture><source type="image/avif" srcset="/content/images/size/w400/2025/04/banner.avif 400w, /content/images/size/w750/2025/04/banner.avif 750w, /content/images/size/w960/2025/04/banner.avif 960w, /content/images/size/w1140/2025/04/banner.avif 1140w" sizes="(min-width: 576px) 160px, 90vw"><source type="image/webp" srcset="/content/images/size/w400/2025/04/banner.webp 400w, /content/images/size/w750/2025/04/banner.webp 750w, /content/images/size/w960/2025/04/banner.webp 960w, /content/images/size/w1140/2025/04/banner.webp 1140w" sizes="(min-width: 576px) 160px, 90vw"><img height="500" width="750"
+                    class="u-object-fit"
+                    srcset="/content/images/size/w400/2025/04/banner.jpg 400w,
+/content/images/size/w750/2025/04/banner.jpg 750w,
+/content/images/size/w960/2025/04/banner.jpg 960w,
+/content/images/size/w1140/2025/04/banner.jpg 1140w"
+                    sizes="(min-width: 576px) 160px, 90vw"
+                    src="/content/images/size/w750/2025/04/banner.jpg"
+                    alt="The GenAI automation potential of data extraction"
+                        loading="lazy"
+                ></picture>
+        </div>
+
+    <div class="feed-wrapper">
+        <h2 class="feed-title">The GenAI automation potential of data extraction</h2>
+            <div class="feed-excerpt">GenAI has been around for a little while and its capabilities are expanding quickly. But still, many companies fail to generate actual value with GenAI. Why is that? In this blogpost, we explore the GenAI automation potential that exists today for data extraction.</div>
+        <div class="feed-right">
+            <time class="feed-date" datetime="2025-04-09">
+                09 Apr 2025
+            </time>
+                <div class="feed-length">
+                    10 min read
+                </div>
+            
+            <div class="feed-icon">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M11.453 22.107L17.56 16l-6.107-6.12L13.333 8l8 8-8 8-1.88-1.893z"></path>
+</svg>            </div>
+        </div>
+    </div>
+
+        <a class="u-permalink" href="/the-genai-automation-potential-of-data-extraction-on-xebia-com/" aria-label="The GenAI automation potential of data extraction"></a>
+
+</article>                <article class="feed post" data-month="December 2024">
+
+    <div class="feed-calendar">
+        <div class="feed-calendar-day">
+            10
+        </div>
+        <div class="feed-calendar-month">
+            Dec
+        </div>
+    </div>
+
+        <div class="feed-image u-placeholder rectangle">
+                <picture><source type="image/avif" srcset="/content/images/size/w400/2026/06/image-2.avif 400w, /content/images/size/w750/2026/06/image-2.avif 750w, /content/images/size/w960/2026/06/image-2.avif 960w, /content/images/size/w1140/2026/06/image-2.avif 1140w" sizes="(min-width: 576px) 160px, 90vw"><source type="image/webp" srcset="/content/images/size/w400/2026/06/image-2.webp 400w, /content/images/size/w750/2026/06/image-2.webp 750w, /content/images/size/w960/2026/06/image-2.webp 960w, /content/images/size/w1140/2026/06/image-2.webp 1140w" sizes="(min-width: 576px) 160px, 90vw"><img height="563" width="750"
+                    class="u-object-fit"
+                    srcset="/content/images/size/w400/2026/06/image-2.jpeg 400w,
+/content/images/size/w750/2026/06/image-2.jpeg 750w,
+/content/images/size/w960/2026/06/image-2.jpeg 960w,
+/content/images/size/w1140/2026/06/image-2.jpeg 1140w"
+                    sizes="(min-width: 576px) 160px, 90vw"
+                    src="/content/images/size/w750/2026/06/image-2.jpeg"
+                    alt="Webinar: AI or ROI"
+                        loading="lazy"
+                ></picture>
+        </div>
+
+    <div class="feed-wrapper">
+        <h2 class="feed-title">Webinar: AI or ROI</h2>
+            <div class="feed-excerpt">Hilversum, The Netherlands — When does AI bring value and when is it overhyped? The hype is real - but in the end, companies want to see ROI. Where can we use AI there where it brings most value?</div>
+        <div class="feed-right">
+            <time class="feed-date" datetime="2024-12-10">
+                10 Dec 2024
+            </time>
+            
+            <div class="feed-icon">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <path d="M11.453 22.107L17.56 16l-6.107-6.12L13.333 8l8 8-8 8-1.88-1.893z"></path>
+</svg>            </div>
+        </div>
+    </div>
+
+        <a class="u-permalink" href="/webinar-ai-or-roi/" aria-label="Webinar: AI or ROI"></a>
+
+</article>        </div>
+    </section>
+
+            
+</main>
+    </div>
+
+    <footer class="gh-foot gh-outer">
+        <div class="gh-foot-inner gh-inner">
+            <p class="gh-copyright">Jeroen Overschie © <time datetime="2026-12-18T13:29:27+01:00" title="Website last built 18 Dec 2026, 13:29 UTC+01:00 · dunnkers/jeroenoverschie.nl@3ddc5e0">2026</time></p>
+            <div class="gh-foot-center">
+                <nav class="gh-foot-social" aria-label="Elsewhere">
+                    <ul class="gh-social-links">
+                                <li>
+        <a href="https://www.linkedin.com/in/jeroenoverschie" title="LinkedIn" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M22.2 0H1.8C1.32261 0 0.864773 0.18964 0.527213 0.527213C0.18964 0.864773 0 1.32261 0 1.8V22.2C0 22.6773 0.18964 23.1352 0.527213 23.4728C0.864773 23.8104 1.32261 24 1.8 24H22.2C22.6773 24 23.1352 23.8104 23.4728 23.4728C23.8104 23.1352 24 22.6773 24 22.2V1.8C24 1.32261 23.8104 0.864773 23.4728 0.527213C23.1352 0.18964 22.6773 0 22.2 0ZM7.2 20.4H3.6V9.6H7.2V20.4ZM5.4 7.5C4.98741 7.48821 4.58747 7.35509 4.25011 7.11729C3.91275 6.87949 3.65293 6.54755 3.50316 6.16293C3.35337 5.77832 3.32025 5.35809 3.40793 4.95476C3.4956 4.55144 3.7002 4.18288 3.99613 3.89517C4.29208 3.60745 4.66624 3.41332 5.07188 3.33704C5.47752 3.26075 5.89664 3.30569 6.27688 3.46625C6.65712 3.6268 6.98163 3.89585 7.20983 4.23977C7.43804 4.58371 7.55983 4.98725 7.56 5.4C7.55052 5.96441 7.318 6.50213 6.91327 6.89564C6.50852 7.28913 5.96447 7.50643 5.4 7.5ZM20.4 20.4H16.8V14.712C16.8 13.008 16.08 12.396 15.144 12.396C14.8696 12.4143 14.6015 12.4865 14.3551 12.6088C14.1087 12.7309 13.8888 12.9007 13.7081 13.108C13.5276 13.3155 13.3896 13.5565 13.3024 13.8173C13.2152 14.0781 13.1804 14.3536 13.2 14.628C13.194 14.6839 13.194 14.7401 13.2 14.796V20.4H9.6V9.6H13.08V11.16C13.4311 10.626 13.9133 10.1911 14.4807 9.89693C15.048 9.6028 15.6813 9.4592 16.32 9.48C18.18 9.48 20.352 10.512 20.352 13.872L20.4 20.4Z"/>
+</svg>
+            <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://www.goodreads.com/jeroenoverschie" title="Goodreads" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M17.346.026c.422-.083.859.037 1.179.325.346.284.55.705.557 1.153-.023.457-.247.88-.612 1.156l-2.182 1.748a.601.601 0 0 0-.255.43.52.52 0 0 0 .11.424 5.886 5.886 0 0 1 .832 6.58c-1.394 2.79-4.503 3.99-7.501 2.927a.792.792 0 0 0-.499-.01c-.224.07-.303.18-.453.383l-.014.02-.941 1.254s-.792.985.457.935c3.027-.119 3.817-.119 5.439-.01 2.641.18 3.806 1.903 3.806 3.275 0 1.623-1.036 3.383-3.809 3.383a117.46 117.46 0 0 0-5.517-.03c-.31.005-.597.013-.835.02-.228.006-.41.011-.52.011-.712 0-1.648-.186-1.66-1.068-.008-.729.624-1.12 1.11-1.172.43-.045.815.007 1.24.064.252.034.518.07.815.088.185.011.366.025.552.038.53.038 1.102.08 1.926.087.427.005.759.01 1.025.015.695.012.941.016 1.28-.015 1.248-.112 1.832-.61 1.832-1.376 0-.805-.584-1.264-1.698-1.414-1.564-.213-2.33-.163-3.72-.074a87.66 87.66 0 0 1-1.669.095c-.608.029-2.449.026-2.682-1.492-.053-.416-.073-1.116.807-2.325l.75-1.003c.36-.49.582-.898.053-1.559 0 0-.39-.468-.52-.638-1.215-1.587-1.512-4.08-.448-6.114 1.577-3.011 5.4-4.26 8.37-2.581.253.143.438.203.655.163.201-.032.27-.167.363-.344.02-.04.042-.082.067-.126.004-.01.241-.465.535-1.028l.734-1.41a1.493 1.493 0 0 1 1.041-.785ZM9.193 13.243c1.854.903 3.912.208 5.254-2.47 1.352-2.699.827-5.11-1.041-6.023C10.918 3.537 8.81 5.831 8.017 7.41c-1.355 2.698-.717 4.886 1.147 5.818Z"/>
+</svg>
+
+            <span class="visually-hidden">Goodreads (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://github.com/dunnkers" title="GitHub" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M41.4395 69.3848C28.8066 67.8535 19.9062 58.7617 19.9062 46.9902C19.9062 42.2051 21.6289 37.0371 24.5 33.5918C23.2559 30.4336 23.4473 23.7344 24.8828 20.959C28.7109 20.4805 33.8789 22.4902 36.9414 25.2656C40.5781 24.1172 44.4062 23.543 49.0957 23.543C53.7852 23.543 57.6133 24.1172 61.0586 25.1699C64.0254 22.4902 69.2891 20.4805 73.1172 20.959C74.457 23.543 74.6484 30.2422 73.4043 33.4961C76.4668 37.1328 78.0937 42.0137 78.0937 46.9902C78.0937 58.7617 69.1934 67.6621 56.3691 69.2891C59.623 71.3945 61.8242 75.9883 61.8242 81.252L61.8242 91.2051C61.8242 94.0762 64.2168 95.7031 67.0879 94.5547C84.4102 87.9512 98 70.6289 98 49.1914C98 22.1074 75.9883 6.69539e-07 48.9043 4.309e-07C21.8203 1.92261e-07 -1.9479e-07 22.1074 -4.3343e-07 49.1914C-6.20631e-07 70.4375 13.4941 88.0469 31.6777 94.6504C34.2617 95.6074 36.75 93.8848 36.75 91.3008L36.75 83.6445C35.4102 84.2188 33.6875 84.6016 32.1562 84.6016C25.8398 84.6016 22.1074 81.1563 19.4277 74.7441C18.375 72.1602 17.2266 70.6289 15.0254 70.3418C13.877 70.2461 13.4941 69.7676 13.4941 69.1934C13.4941 68.0449 15.4082 67.1836 17.3223 67.1836C20.0977 67.1836 22.4902 68.9063 24.9785 72.4473C26.8926 75.2227 28.9023 76.4668 31.2949 76.4668C33.6875 76.4668 35.2187 75.6055 37.4199 73.4043C39.0469 71.7773 40.291 70.3418 41.4395 69.3848Z"/>
+</svg>
+
+            <span class="visually-hidden">GitHub (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://youtube.com/playlist?list&#x3D;PL4_OfXL2Am_U1_IvGxdm1g3MNni2aKgyX" title="YouTube" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M21.3763 2.59736C22.4096 2.92662 23.2216 3.89324 23.4982 5.12324C23.9979 7.35042 24 12 24 12C24 12 24 16.6496 23.4982 18.8768C23.2216 20.1068 22.4096 21.0734 21.3763 21.4026C19.5055 22 12 22 12 22C12 22 4.49456 22 2.62363 21.4026C1.59039 21.0734 0.7784 20.1068 0.501806 18.8768C0 16.6496 0 12 0 12C0 12 0 7.35042 0.501806 5.12324C0.7784 3.89324 1.59039 2.92662 2.62363 2.59736C4.49456 2 12 2 12 2C12 2 19.5055 2 21.3763 2.59736ZM16.0153 12.0004L9.48326 15.8822V8.11841L16.0153 12.0004Z"/>
+</svg>
+            <span class="visually-hidden">YouTube (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://unsplash.com/@jeroenoverschie" title="Unsplash" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M7.5 6.75V0h9v6.75h-9zm9 3.75H24V24H0V10.5h7.5v6.75h9V10.5z"/>
+</svg>
+
+            <span class="visually-hidden">Unsplash (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://scholar.google.com/citations?user&#x3D;SlX1dBkAAAAJ" title="Google Scholar" target="_blank" rel="me noopener">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+</svg>
+
+            <span class="visually-hidden">Google Scholar (opens in a new tab)</span>
+        </a>
+    </li>
+                            <li>
+        <a href="https://jeroenoverschie.nl/rss/" title="RSS feed" target="_blank" rel="alternate noopener" type="application/rss+xml">
+            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M1.8 0H22.2C23.1941 0 24 0.805888 24 1.8V22.2C24 23.1941 23.1941 24 22.2 24H1.8C0.805888 24 0 23.1941 0 22.2V1.8C0 0.805888 0.805888 0 1.8 0ZM6.5 19.75C7.74264 19.75 8.75 18.7426 8.75 17.5C8.75 16.2574 7.74264 15.25 6.5 15.25C5.25736 15.25 4.25 16.2574 4.25 17.5C4.25 18.7426 5.25736 19.75 6.5 19.75ZM4.25 10.25C9.35863 10.25 13.5 14.3914 13.5 19.5H11C11 15.7721 7.97792 12.75 4.25 12.75V10.25ZM4.25 4.75C12.3962 4.75 19 11.3538 19 19.5H16.5C16.5 12.7345 11.0155 7.25 4.25 7.25V4.75Z"/>
+</svg>
+
+            <span class="visually-hidden">RSS feed (opens in a new tab)</span>
+        </a>
+    </li>
+                    </ul>
+                </nav>
+                    <nav class="gh-foot-menu" aria-label="Secondary">
+                        <ul class="nav">
+    <li class="nav-on-a-personal-note"><a href="https://scribbles.jeroenoverschie.nl/">On a personal note</a></li>
+    <li class="nav-life"><a href="https://jeroenoverschie.nl/tag/life/">Life</a></li>
+    <li class="nav-research"><a href="https://jeroenoverschie.nl/tag/research/">Research</a></li>
+    <li class="nav-privacy"><a href="https://jeroenoverschie.nl/privacy/">Privacy</a></li>
+    <li class="nav-contact"><a href="https://jeroenoverschie.nl/contact/">Contact</a></li>
+</ul>
+
+                    </nav>
+            </div>
+            <div class="gh-foot-col-extra" aria-hidden="true"><span class="gh-heart" title="Made with ♡ in the Netherlands"><span class="gh-heart-off">♡</span><span class="gh-heart-on">♥</span></span></div>
+        </div>
+    </footer>
+
+</div>
+
+    <template id="pswp"
+    data-dialog-label="Image viewer"
+    data-close-title="Close (Esc)"
+    data-zoom-title="Zoom in/out"
+    data-arrow-prev-title="Previous (arrow left)"
+    data-arrow-next-title="Next (arrow right)">
+    <link rel="stylesheet" href="/assets/built/photoswipe.css?v=IMMqBuGgE8h4aQc7">
+    <script type="module" src="/assets/built/photoswipe.esm.min.js?v=VCBpdxvrNNxGHNuT"></script>
+</template>
+
+<script src="/assets/built/main.min.js?v=4cQpUCZFhLHkRZ1Q" defer></script>
+
+
+
+</body>
+</html>
