@@ -1,0 +1,9 @@
+# Paths that ripgrep (and so Claude Code's search) skips: upstream code and lockfiles.
+# Git ignores this file; it only affects search. To search these paths anyway: rg --no-ignore.
+
+# Upstream code
+.claude/skills/modern-web-guidance/
+content/themes/dunnkers-theme-edition/assets/vendor/
+
+# Lockfiles
+package-lock.json

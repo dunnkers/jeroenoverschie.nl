@@ -1,0 +1,6 @@
+# Upstream code copied into this repo. GitHub leaves it out of the language stats.
+.claude/skills/modern-web-guidance/** linguist-vendored
+content/themes/dunnkers-theme-edition/assets/vendor/** linguist-vendored
+
+# Generated files. GitHub collapses them in PR diffs.
+package-lock.json linguist-generated
