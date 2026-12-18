@@ -5,7 +5,7 @@
 # Data Expo — How a Dutch Insurance company enhanced its claim handling using GenAI
 - URL: https://jeroenoverschie.nl/data-expo-2024/
 - Published: 2024-09-10T22:00:00.000Z
-- Updated: 2026-12-18T12:21:34.000Z
+- Updated: 2026-12-18T12:36:22.000Z
 - Description: Utrecht, The Netherlands — How a Dutch insurance company improved its claim handling process with AI-powered search and conversational Agents.
 - Author: Jeroen Overschie
 - Tags: Talks, AI & ML

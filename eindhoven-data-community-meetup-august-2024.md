@@ -5,7 +5,7 @@
 # Eindhoven Data Community Meetup 17
 - URL: https://jeroenoverschie.nl/eindhoven-data-community-meetup-august-2024/
 - Published: 2024-08-28T22:00:00.000Z
-- Updated: 2026-12-18T12:05:59.000Z
+- Updated: 2026-12-18T12:38:07.000Z
 - Description: Eindhoven, The Netherlands — When is the right time to adopt MLOps? How is MLOps preceded by DevOps and on what principles does it stand?
 - Author: Jeroen Overschie
 - Tags: Talks, MLOps & LLMOps

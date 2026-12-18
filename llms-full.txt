@@ -1319,7 +1319,7 @@ RAG is a very powerful technique which can open up many new possibilities at com
 We wish you all the best with building your own RAG 👏🏻.
 ### Data Expo — How a Dutch Insurance company enhanced its claim handling using GenAI
 URL: https://jeroenoverschie.nl/data-expo-2024/
-Last updated: 2026-12-18T12:21:34.000Z
+Last updated: 2026-12-18T12:36:22.000Z
 Talk on how insurance claim handling processes were transformed using Generative AI. The claim handling process was made more efficient and automated, saving FTE in return. OpenAI models were used for agentic behavior and vector search was foundational to support for better search quality across data corpuses. Presented together with [Sander van Donkelaar](https://nl.linkedin.com/in/sander-van-donkelaar-a7452416b) and the client company.
 
 ![](https://jeroenoverschie.nl/content/images/2026/12/IMG_6389.jpeg)
@@ -1331,7 +1331,7 @@ Data Expo 2024 was great!
 For more info see the official [Customer Story on Xebia.com](https://xebia.com/customer-stories/insurance-company-transforms-claims-handling-with-ai/).
 ### Eindhoven Data Community Meetup 17
 URL: https://jeroenoverschie.nl/eindhoven-data-community-meetup-august-2024/
-Last updated: 2026-12-18T12:05:59.000Z
+Last updated: 2026-12-18T12:38:07.000Z
 Talk at the [Eindhoven Data Community](https://www.meetup.com/nl-NL/eindhoven-data-community/) meetup with [Jetze Schuurmans](https://nl.linkedin.com/in/jetzeschuurmans) about company readiness for adopting MLOps practices.
 
 ![](https://jeroenoverschie.nl/content/images/2026/12/image.png)
