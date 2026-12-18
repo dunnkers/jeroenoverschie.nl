@@ -150,6 +150,14 @@ see the `ensureStaticCopy` function). `scripts/add-image-dimensions.js`
 runs right after it, adding explicit `width`/`height` to any `<img>`
 still missing them (theme-rendered header/feed images, since Ghost's
 handlebars API exposes no intrinsic dimensions for those).
+`scripts/check-external-images.js` runs before those and fails the build
+(and so the deploy) if any page loads an image from another host, which
+the CSP's `img-src 'self' data:` would block. The usual culprit is Ghost's
+built-in Unsplash picker, which hot-links `images.unsplash.com`. Fix it
+with `source scripts/ghost-env.sh && node scripts/import-external-images.js --fix`:
+it downloads each external image found in posts, pages, tags, users or
+settings, uploads it through the Admin API and rewrites the reference
+(run without `--fix` to only list them), then commit the DB and images.
 `scripts/stamp-build-info.js` runs last and appends `repo@commit` (from
 `GITHUB_SHA`/`GITHUB_REPOSITORY`, else git) to the footer year's "Website
 last built" tooltip; the theme itself only knows the build time.
