@@ -3654,7 +3654,7 @@ To read a more detailed report on this project, check out the Github page:
 [generative-adversarial-networks](https://github.com/dunnkers/generative-adversarial-networks)
 ### Musical Key Recognition using a Hidden Markov Model
 URL: https://jeroenoverschie.nl/musical-key-recognition-using-a-hidden-markov-model/
-Last updated: 2026-10-30T16:19:38.000Z
+Last updated: 2026-12-18T12:40:01.000Z
 Underlying every musical piece is its [key](https://en.wikipedia.org/wiki/Key%5F%28music%29). It determines the group of sound pitches that are used, and tells really a lot about its sound. Among others, it's useful for DJ's, who can benefit from selecting tracks that have similar key, so the sound matches nicely. Now, in this project, we took on the challenge of trying to train a model to predict such a key. Let's see how we did this.
 
 ## Intuition

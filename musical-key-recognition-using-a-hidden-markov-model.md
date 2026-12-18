@@ -5,7 +5,7 @@
 # Musical Key Recognition using a Hidden Markov Model
 - URL: https://jeroenoverschie.nl/musical-key-recognition-using-a-hidden-markov-model/
 - Published: 2021-02-11T23:00:00.000Z
-- Updated: 2026-10-30T16:19:38.000Z
+- Updated: 2026-12-18T12:40:01.000Z
 - Description: Every musical piece has a distinct key. In this project, a Hidden Markov Model is trained to try and predict such a key.
 - Author: Jeroen Overschie
 - Tags: AI & ML
